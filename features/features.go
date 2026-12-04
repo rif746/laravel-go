@@ -1,5 +1,5 @@
 package features
 
-import "github.com/laravel/go-framework/feature"
+import "go.laravel.com/feature"
 
 var All = []feature.Definition{}

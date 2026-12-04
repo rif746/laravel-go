@@ -1,5 +1,5 @@
 package seeders
 
-import laravel "github.com/laravel/go-framework"
+import laravel "go.laravel.com"
 
 var All = []laravel.Seeder{}

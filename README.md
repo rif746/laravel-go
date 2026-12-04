@@ -2,7 +2,7 @@
 
 ## About Laravel
 
-Laravel for Go is a web application framework. Every web application needs routing, middleware, sessions, cookies, error pages, and tests. Laravel provides them, so you can spend your time on what your application does. This repository is the application skeleton that new applications start from, set up with [Inertia](../go-framework/docs/inertia.md), React, TypeScript, Tailwind, and [Vite Plus](https://viteplus.dev/).
+Laravel for Go is a web application framework. Every web application needs routing, middleware, sessions, cookies, error pages, and tests. Laravel provides them, so you can spend your time on what your application does. This repository is the application skeleton that new applications start from, set up with [Inertia](../go-framework/docs/inertia.md), Svelte, TypeScript, Tailwind, and [Vite Plus](https://viteplus.dev/).
 
 Laravel handles the work that most web applications share, such as:
 
@@ -28,9 +28,9 @@ npm install
 npm run dev
 ```
 
-`key:generate` creates your `.env` file from `.env.example` and sets its encryption key. The application uses PostgreSQL: `migrate` creates the `laravel` database that `DATABASE_URL` names, if you agree, and runs the migrations in `database/migrations`. Your application is now running at `http://127.0.0.1:8000`. `npm run dev` runs Vite's development server, a [queue worker](../go-framework/docs/queues.md#running-the-worker), and the [scheduler](../go-framework/docs/scheduling.md#running-the-scheduler-locally) alongside your application, restarts them when a `.go` file or `.env` changes, regenerates your [views](../go-framework/docs/views.md) in `resources/views` as you save them, and reloads the page in your browser. The [installation guide](../go-framework/docs/installation.md) covers the commands, your `.env` file, and running your application in production.
+`key:generate` creates your `.env` file from `.env.example` and sets its encryption key. The application uses SQLite by default: `migrate` creates the `storage/database.sqlite` database and runs the migrations in `database/migrations`. The database file's parent directory must already exist. MySQL is also available by setting `DATABASE_URL` to a MySQL connection URL. Your application is now running at `http://127.0.0.1:8000`. `npm run dev` runs Vite's development server, a [queue worker](../go-framework/docs/queues.md#running-the-worker), and the [scheduler](../go-framework/docs/scheduling.md#running-the-scheduler-locally) alongside your application, restarts them when a `.go` file or `.env` changes, regenerates your [views](../go-framework/docs/views.md) in `resources/views` as you save them, and reloads the page in your browser. The [installation guide](../go-framework/docs/installation.md) covers the commands, your `.env` file, and running your application in production.
 
-Run the tests with Go's test runner. Each test runs against a copy of a test database, `laravel_test_1`, `laravel_test_2`, and so on, which the tests create when they're missing and rebuild from your migrations when your code changes, so PostgreSQL must be running:
+Run the tests with Go's test runner. Tests use isolated databases rebuilt from your migrations, so no separate database server is required with the default SQLite configuration:
 
 ```bash
 go test ./...

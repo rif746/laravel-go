@@ -4,7 +4,7 @@ import (
 	"context"
 	"math/rand/v2"
 
-	"github.com/laravel/go-framework/console"
+	"go.laravel.com/console"
 )
 
 // Inspire prints an inspiring quote.
